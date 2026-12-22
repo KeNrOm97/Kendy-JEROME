@@ -22,6 +22,16 @@ a:hover {
   color: #8bf0dd;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #2dd8b8;
+  outline-offset: 2px;
+}
+
 p {
   text-wrap: pretty;
 }
