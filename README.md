@@ -319,6 +319,26 @@ Et je surveille. Prometheus et Zabbix pour les métriques, et des sauvegardes qu
 
 ---
 
+## Développement local
+
+Le site est une application Next.js 16 (App Router), dans `app/`.
+
+```bash
+npm ci          # installation (Node 20.9 ou plus récent)
+npm run dev     # serveur de dev sur http://localhost:3000
+npm run lint    # ESLint
+npm run build   # build de production
+```
+
+Variables d'environnement (fichier `.env.local`, jamais commité) :
+
+| Variable | Rôle | Obligatoire |
+|---|---|---|
+| `RESEND_API_KEY` | Clé API Resend pour envoyer le formulaire de contact (`app/api/contact`) | Oui, pour le formulaire |
+| `NEXT_PUBLIC_SITE_URL` | URL publique du site (métadonnées, image OG) | Non, sinon `VERCEL_PROJECT_PRODUCTION_URL` puis `http://localhost:3000` |
+
+---
+
 ## Me contacter
 
 Je suis ouvert aux opportunités en **infrastructure, VoIP et DevOps**.
