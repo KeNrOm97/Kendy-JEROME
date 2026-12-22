@@ -1,7 +1,7 @@
-import { Resend } from "resend";
-
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CONTACT_TO = "supportnova18@gmail.com";
+
+const GENERIC_SEND_ERROR = "L'envoi du message a échoué, réessaie plus tard.";
 
 const MAX_NAME_LEN = 100;
 const MAX_EMAIL_LEN = 200;
@@ -30,7 +30,7 @@ function getClientIp(request) {
   return request.headers.get("x-real-ip") || "unknown";
 }
 
-export async function POST(request) {
+export async function handleContact(request, { sendEmail, apiKey, logger = console }) {
   const ip = getClientIp(request);
   if (isRateLimited(ip)) {
     return Response.json({ error: "Trop de messages envoyés, réessaie plus tard." }, { status: 429 });
@@ -62,32 +62,33 @@ export async function POST(request) {
   if (!EMAIL_RE.test(email)) {
     return Response.json({ error: "Adresse email invalide." }, { status: 400 });
   }
-  // Strip line breaks/control chars from name before it lands in the email subject —
+  // Strip line breaks/control chars from name before it lands in the email subject,
   // it's interpolated directly, so a raw newline there would be a header-injection vector.
   name = name.replace(/[\r\n\t]+/g, " ").replace(/[^\S ]+/g, "").trim();
   if (!name) {
     return Response.json({ error: "Nom invalide." }, { status: 400 });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
-    return Response.json({ error: "RESEND_API_KEY manquant côté serveur." }, { status: 500 });
+    logger.error("[contact] RESEND_API_KEY manquant côté serveur.");
+    return Response.json({ error: GENERIC_SEND_ERROR }, { status: 500 });
   }
 
   try {
-    const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
+    const { error } = await sendEmail(apiKey, {
       from: "Portfolio <onboarding@resend.dev>",
       to: CONTACT_TO,
       replyTo: email,
-      subject: `Contact portfolio — ${name}`,
+      subject: `Contact portfolio - ${name}`,
       text: `De : ${name} <${email}>\n\n${message}`,
     });
     if (error) {
-      return Response.json({ error: error.message || "Échec de l'envoi via Resend." }, { status: 502 });
+      logger.error("[contact] Échec Resend :", error);
+      return Response.json({ error: GENERIC_SEND_ERROR }, { status: 502 });
     }
     return Response.json({ ok: true });
   } catch (err) {
-    return Response.json({ error: err?.message || "Échec de l'envoi." }, { status: 500 });
+    logger.error("[contact] Exception à l'envoi :", err);
+    return Response.json({ error: GENERIC_SEND_ERROR }, { status: 500 });
   }
 }
