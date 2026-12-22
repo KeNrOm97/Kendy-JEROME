@@ -13,7 +13,6 @@ const fieldStyle = {
   color: "#eef1f0",
   fontFamily: "var(--font-fragment-mono), monospace",
   fontSize: "13.5px",
-  outline: "none",
 };
 
 export default function ContactForm() {

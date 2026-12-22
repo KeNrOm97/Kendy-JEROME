@@ -20,6 +20,7 @@ export default function ProjectsGrid() {
             <button
               key={cat.key}
               type="button"
+              aria-pressed={active}
               onClick={() => setActiveCategory(cat.key)}
               className="filter-chip"
               style={{
