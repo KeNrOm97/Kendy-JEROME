@@ -1,5 +1,6 @@
 import { Familjen_Grotesk, Fragment_Mono } from "next/font/google";
 import "./globals.css";
+import { siteUrl } from "./siteUrl.js";
 
 const familjenGrotesk = Familjen_Grotesk({
   subsets: ["latin"],
@@ -14,12 +15,6 @@ const fragmentMono = Fragment_Mono({
   variable: "--font-fragment-mono",
   display: "swap",
 });
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
 
 const description =
   "Infrastructures FreeBSD et Linux, téléphonie Asterisk, réseaux chiffrés, déploiements automatisés. Portfolio de Kendy Jerome, ingénieur systèmes et infrastructure à Fort-de-France, Martinique.";
