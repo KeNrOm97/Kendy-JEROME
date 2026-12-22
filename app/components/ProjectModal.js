@@ -7,7 +7,9 @@ export default function ProjectModal({ project, onClose }) {
   const panelRef = useRef(null);
   const isOpen = Boolean(project);
   const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
