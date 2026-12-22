@@ -59,6 +59,11 @@ export default function ProjectModal({ project, onClose }) {
 
   const { Diagram, image, imageAlt, title, kicker, tags, paragraphs, figcaption, link, linkLabel } = project;
 
+  // Un lien interne (#contact) ferme la fiche pour laisser voir la page.
+  const linkProps = link?.startsWith("#")
+    ? { onClick: onClose }
+    : { target: "_blank", rel: "noopener noreferrer" };
+
   return createPortal(
     <div
       className="modal-overlay"
@@ -126,7 +131,7 @@ export default function ProjectModal({ project, onClose }) {
         ) : null}
 
         {link && (
-          <a href={link} target="_blank" rel="noopener noreferrer" style={{display: 'inline-flex', marginTop: '18px', fontFamily: "var(--font-fragment-mono), monospace", fontSize: '13px', color: '#2dd8b8'}}>
+          <a href={link} {...linkProps} style={{display: 'inline-flex', marginTop: '18px', fontFamily: "var(--font-fragment-mono), monospace", fontSize: '13px', color: '#2dd8b8'}}>
             {linkLabel}
           </a>
         )}
