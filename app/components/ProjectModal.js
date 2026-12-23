@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import { lockPageScroll } from "./scrollLock.js";
 
 export default function ProjectModal({ project, onClose }) {
   const panelRef = useRef(null);
@@ -14,8 +15,7 @@ export default function ProjectModal({ project, onClose }) {
   useEffect(() => {
     if (!isOpen) return undefined;
     const previouslyFocused = document.activeElement;
-    const { overflow } = document.body.style;
-    document.body.style.overflow = "hidden";
+    const unlockPageScroll = lockPageScroll();
 
     const focusables = () =>
       panelRef.current
@@ -50,8 +50,8 @@ export default function ProjectModal({ project, onClose }) {
     document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = overflow;
-      if (previouslyFocused && typeof previouslyFocused.focus === "function") previouslyFocused.focus();
+      unlockPageScroll();
+      if (previouslyFocused && typeof previouslyFocused.focus === "function") previouslyFocused.focus({ preventScroll: true });
     };
   }, [isOpen]);
 
