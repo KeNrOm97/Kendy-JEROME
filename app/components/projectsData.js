@@ -10,6 +10,12 @@ export const CATEGORIES = [
   { key: "web", label: "Web" },
 ];
 
+// Dépôts privés : un lien GitHub donnerait une erreur 404 aux visiteurs.
+const PRIVATE_REPO = {
+  link: "#contact",
+  linkLabel: "Dépôt privé, démonstration sur demande",
+};
+
 export const projects = [
   {
     id: "openwcc",
@@ -19,8 +25,7 @@ export const projects = [
     tagline: "OpenWCC · Ansible · FreeBSD",
     summary: "Un centre de contacts open source déployé derrière un pare-feu PF, entièrement redéployable par playbook Ansible.",
     tags: ["FreeBSD", "Asterisk", "Ansible", "PostgreSQL", "Prometheus"],
-    link: "https://github.com/KeNrOm97/OpenWCC",
-    linkLabel: "github.com/KeNrOm97/OpenWCC",
+    ...PRIVATE_REPO,
     Diagram: OpenWccDiagram,
     paragraphs: [
       "Un centre de contacts, d'habitude, c'est une licence propriétaire et une boîte noire. On m'a demandé d'en construire un avec des briques ouvertes, le tout derrière un pare-feu, sur FreeBSD. La partie dont je suis le plus fier ne se voit pas : chaque brique est écrite dans un playbook Ansible, donc la plateforme entière se redéploie sans intervention manuelle.",
@@ -35,8 +40,7 @@ export const projects = [
     tagline: "Asterisk · Python AGI · Cassandra",
     summary: "Un serveur vocal interactif dont le routage est décidé à l'exécution, lu et écrit en direct dans Cassandra.",
     tags: ["Asterisk", "Python", "AGI", "Cassandra"],
-    link: "https://github.com/KeNrOm97/Asterisk-svi-python-cassandra",
-    linkLabel: "github.com/KeNrOm97/Asterisk-svi-python-cassandra",
+    ...PRIVATE_REPO,
     Diagram: SviDiagram,
     paragraphs: [
       "Un serveur vocal interactif classique code son routage en dur dans le dialplan : le moindre changement demande une intervention. J'ai écrit le mien en Python, branché sur Asterisk via AGI, avec les données d'appel lues et écrites en direct dans Cassandra. Changer un routage devient une écriture en base, pas une modification de configuration.",
@@ -85,8 +89,7 @@ export const projects = [
     tagline: "Shell · tar/gzip · SCP/SSH · cron",
     summary: "Compression, transfert SCP, rotation et purge automatiques, déclenchés par cron, sans dépendance à installer.",
     tags: ["Shell", "tar/gzip", "SCP/SSH", "cron"],
-    link: "https://github.com/KeNrOm97/Backup-tar-scp",
-    linkLabel: "github.com/KeNrOm97/Backup-tar-scp",
+    ...PRIVATE_REPO,
     Diagram: BackupDiagram,
     paragraphs: [
       "Pas de logiciel à installer : compression tar.gz, transfert SCP vers un hôte distant, rotation sur deux jours, déclenchement par cron. Pensée pour tourner seule en production et rester lisible par la personne qui me remplacera.",

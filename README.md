@@ -43,7 +43,7 @@
 
 ### OpenWCC — Plateforme de centre de contacts open source
 
-[![Repo](https://img.shields.io/badge/Code-OpenWCC-181717?style=flat-square&logo=github)](https://github.com/KeNrOm97/OpenWCC)
+[![Dépôt privé, démonstration sur demande](https://img.shields.io/badge/D%C3%A9p%C3%B4t_priv%C3%A9%2C_d%C3%A9monstration_sur_demande-181717?style=flat-square&logo=github)](https://kendy-jerome.vercel.app/#contact)
 ![FreeBSD](https://img.shields.io/badge/FreeBSD_14-AB2B28?style=flat-square&logo=freebsd&logoColor=white)
 ![Asterisk](https://img.shields.io/badge/Asterisk_18-F38020?style=flat-square&logo=asterisk&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_15-4169E1?style=flat-square&logo=postgresql&logoColor=white)
@@ -163,7 +163,7 @@ stateDiagram-v2
 
 ### SVI Python pour Asterisk
 
-[![Repo](https://img.shields.io/badge/Code-Asterisk--svi--python--cassandra-181717?style=flat-square&logo=github)](https://github.com/KeNrOm97/Asterisk-svi-python-cassandra)
+[![Dépôt privé, démonstration sur demande](https://img.shields.io/badge/D%C3%A9p%C3%B4t_priv%C3%A9%2C_d%C3%A9monstration_sur_demande-181717?style=flat-square&logo=github)](https://kendy-jerome.vercel.app/#contact)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Cassandra](https://img.shields.io/badge/Cassandra-1287B1?style=flat-square&logo=apache-cassandra&logoColor=white)
 
@@ -218,7 +218,7 @@ flowchart LR
 
 ### Sauvegarde automatisée à 3 niveaux
 
-[![Repo](https://img.shields.io/badge/Code-Backup--tar--scp-181717?style=flat-square&logo=github)](https://github.com/KeNrOm97/Backup-tar-scp)
+[![Dépôt privé, démonstration sur demande](https://img.shields.io/badge/D%C3%A9p%C3%B4t_priv%C3%A9%2C_d%C3%A9monstration_sur_demande-181717?style=flat-square&logo=github)](https://kendy-jerome.vercel.app/#contact)
 ![Shell](https://img.shields.io/badge/Shell-121011?style=flat-square&logo=gnu-bash&logoColor=white)
 
 Chaîne de sauvegarde sans dépendance : compression tar.gz, transfert SCP vers un hôte distant, rotation sur deux jours et déclenchement par cron. Pensée pour tourner seule sur un serveur en production et rester lisible par le prochain administrateur.
