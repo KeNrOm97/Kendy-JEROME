@@ -327,6 +327,7 @@ Le site est une application Next.js 16 (App Router), dans `app/`.
 npm ci          # installation (Node 20.9 ou plus récent)
 npm run dev     # serveur de dev sur http://localhost:3000
 npm run lint    # ESLint
+npm test        # tests (node --test)
 npm run build   # build de production
 ```
 
