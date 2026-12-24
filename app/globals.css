@@ -11,6 +11,10 @@ body {
   margin: 0;
   padding: 0;
   background: #0d0f12;
+}
+
+/* Sur html seul : posé aussi sur body, il empêche le menu du haut (sticky) de rester visible. */
+html {
   overflow-x: hidden;
 }
 
