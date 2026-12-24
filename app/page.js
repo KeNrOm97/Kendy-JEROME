@@ -14,10 +14,10 @@ const stackIcons = {
   ),
   linux: (
     <>
-      <ellipse cx="12" cy="13" rx="5.4" ry="6.6" fill="#111" />
+      <ellipse cx="12" cy="13" rx="5.4" ry="6.6" fill="#111" stroke="#c7ccce" strokeWidth="1.2" />
       <ellipse cx="12" cy="14.5" rx="3.1" ry="4.2" fill="#fff" />
-      <ellipse cx="7.2" cy="19" rx="1.7" ry="2.3" transform="rotate(-16 7.2 19)" fill="#111" />
-      <ellipse cx="16.8" cy="19" rx="1.7" ry="2.3" transform="rotate(16 16.8 19)" fill="#111" />
+      <ellipse cx="7.2" cy="19" rx="1.7" ry="2.3" transform="rotate(-16 7.2 19)" fill="#f4a300" />
+      <ellipse cx="16.8" cy="19" rx="1.7" ry="2.3" transform="rotate(16 16.8 19)" fill="#f4a300" />
       <circle cx="10" cy="10.5" r="1.1" fill="#111" />
       <circle cx="14" cy="10.5" r="1.1" fill="#111" />
       <circle cx="10" cy="10.8" r="0.45" fill="#fff" />

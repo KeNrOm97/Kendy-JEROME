@@ -16,7 +16,9 @@ for (const id of ["openwcc", "svi", "backup"]) {
   });
 }
 
-test("les liens qui marchent restent", () => {
-  assert.equal(byId("mirustream").link, "https://kodi-v2.vercel.app/browse");
-  assert.equal(byId("mirulist").link, "https://mywatchlist-ten.vercel.app/");
+test("MiruStream et MiruList : lien et texte à la nouvelle adresse", () => {
+  assert.equal(byId("mirustream").link, "https://mirustream.vercel.app");
+  assert.equal(byId("mirustream").linkLabel, "mirustream.vercel.app");
+  assert.equal(byId("mirulist").link, "https://mirulist-ten.vercel.app");
+  assert.equal(byId("mirulist").linkLabel, "mirulist-ten.vercel.app");
 });
