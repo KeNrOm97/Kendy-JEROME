@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -12,22 +12,39 @@ const fieldStyle = {
   padding: "12px 14px",
   color: "#eef1f0",
   fontFamily: "var(--font-fragment-mono), monospace",
-  fontSize: "13.5px",
 };
 
 export default function ContactForm() {
   const [values, setValues] = useState({ name: "", email: "", message: "", website: "" });
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [error, setError] = useState("");
+  const [invalidField, setInvalidField] = useState(null);
+  const formRef = useRef(null);
+
+  function fieldProps(field) {
+    const invalid = invalidField === field;
+    return {
+      name: field,
+      className: "field",
+      required: true,
+      value: values[field],
+      onChange: update(field),
+      "aria-invalid": invalid || undefined,
+      "aria-describedby": invalid ? "contact-error" : undefined,
+    };
+  }
 
   function update(field) {
-    return (e) => setValues((v) => ({ ...v, [field]: e.target.value }));
+    return (e) => {
+      setValues((v) => ({ ...v, [field]: e.target.value }));
+      if (field === invalidField) setInvalidField(null);
+    };
   }
 
   function validate() {
-    if (!values.name.trim()) return "Le nom est requis.";
-    if (!EMAIL_RE.test(values.email.trim())) return "L'adresse email n'est pas valide.";
-    if (!values.message.trim()) return "Le message est requis.";
+    if (!values.name.trim()) return ["name", "Le nom est requis."];
+    if (!EMAIL_RE.test(values.email.trim())) return ["email", "L'adresse email n'est pas valide."];
+    if (!values.message.trim()) return ["message", "Le message est requis."];
     return null;
   }
 
@@ -35,10 +52,14 @@ export default function ContactForm() {
     e.preventDefault();
     const validationError = validate();
     if (validationError) {
+      const [field, message] = validationError;
       setStatus("error");
-      setError(validationError);
+      setError(message);
+      setInvalidField(field);
+      formRef.current.elements.namedItem(field).focus();
       return;
     }
+    setInvalidField(null);
     setStatus("sending");
     setError("");
     try {
@@ -60,7 +81,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{display: 'flex', flexDirection: 'column', gap: '14px', maxWidth: '480px', width: '100%'}}>
+    <form ref={formRef} noValidate onSubmit={handleSubmit} style={{display: 'flex', flexDirection: 'column', gap: '14px', maxWidth: '480px', width: '100%'}}>
       {/* Honeypot — hidden from real visitors, bots that auto-fill every field get caught server-side */}
       <div aria-hidden="true" style={{position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap'}}>
         <label htmlFor="contact-website">Site web</label>
@@ -70,19 +91,19 @@ export default function ContactForm() {
         <label htmlFor="contact-name" style={{fontFamily: "var(--font-fragment-mono), monospace", fontSize: '11.5px', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#7c8790'}}>
           Nom
         </label>
-        <input id="contact-name" type="text" maxLength={100} value={values.name} onChange={update("name")} style={fieldStyle} />
+        <input id="contact-name" type="text" autoComplete="name" maxLength={100} {...fieldProps("name")} style={fieldStyle} />
       </div>
       <div style={{display: 'flex', flexDirection: 'column', gap: '6px'}}>
         <label htmlFor="contact-email" style={{fontFamily: "var(--font-fragment-mono), monospace", fontSize: '11.5px', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#7c8790'}}>
           Email
         </label>
-        <input id="contact-email" type="email" maxLength={200} value={values.email} onChange={update("email")} style={fieldStyle} />
+        <input id="contact-email" type="email" autoComplete="email" maxLength={200} {...fieldProps("email")} style={fieldStyle} />
       </div>
       <div style={{display: 'flex', flexDirection: 'column', gap: '6px'}}>
         <label htmlFor="contact-message" style={{fontFamily: "var(--font-fragment-mono), monospace", fontSize: '11.5px', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#7c8790'}}>
           Message
         </label>
-        <textarea id="contact-message" rows={5} maxLength={5000} value={values.message} onChange={update("message")} style={{...fieldStyle, resize: 'vertical', fontFamily: "var(--font-familjen-grotesk), sans-serif", fontSize: '14.5px'}} />
+        <textarea id="contact-message" rows={5} maxLength={5000} {...fieldProps("message")} style={{...fieldStyle, resize: 'vertical', fontFamily: "var(--font-familjen-grotesk), sans-serif"}} />
       </div>
 
       <button
@@ -107,7 +128,7 @@ export default function ContactForm() {
       </button>
 
       {status === "error" && (
-        <p role="alert" style={{margin: '0', fontSize: '13px', color: '#ff8b7a', fontFamily: "var(--font-fragment-mono), monospace"}}>
+        <p id="contact-error" role="alert" style={{margin: '0', fontSize: '13px', color: '#ff8b7a', fontFamily: "var(--font-fragment-mono), monospace"}}>
           {error}
         </p>
       )}

@@ -230,7 +230,7 @@ export default function Home() {
           </div>
         </div>
         <div style={{border: '1px solid #1c2024', background: '#101317', borderRadius: '6px', padding: '20px'}}>
-          <div style={{fontFamily: "var(--font-fragment-mono), monospace", fontSize: '11px', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#5c666e', paddingBottom: '16px'}}>
+          <div style={{fontFamily: "var(--font-fragment-mono), monospace", fontSize: '11px', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#7c8790', paddingBottom: '16px'}}>
             Au quotidien
           </div>
           <div style={{display: 'flex', flexDirection: 'column', gap: '10px'}}>
@@ -259,6 +259,7 @@ export default function Home() {
           {parcours.map((step, i) => (
             <div
               key={step.title}
+              className="parcours-row"
               style={{display: 'grid', gridTemplateColumns: 'minmax(64px, 130px) minmax(140px, 1fr) minmax(100px, 240px)', gap: 'clamp(10px, 3vw, 20px)', padding: '14px 0', borderTop: '1px solid #1c2024', borderBottom: i === parcours.length - 1 ? '1px solid #1c2024' : 'none'}}
             >
               <span style={{color: '#2dd8b8'}}>{step.years}</span>
@@ -385,10 +386,10 @@ export default function Home() {
 
       {/* FOOTER */}
       <footer style={{padding: 'clamp(32px, 6vw, 48px) clamp(16px, 5vw, 48px)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '20px', flexWrap: 'wrap', borderTop: '1px solid #1c2024', marginTop: 'clamp(40px, 8vw, 64px)'}}>
-        <span style={{fontFamily: "var(--font-fragment-mono), monospace", fontSize: '12px', color: '#5c666e'}}>
+        <span style={{fontFamily: "var(--font-fragment-mono), monospace", fontSize: '12px', color: '#7c8790'}}>
           © {new Date().getFullYear()} Kendy Jerome
         </span>
-        <div style={{display: 'flex', gap: '20px', fontFamily: "var(--font-fragment-mono), monospace", fontSize: '13px'}}>
+        <div style={{display: 'flex', flexWrap: 'wrap', gap: '30px 20px', fontFamily: "var(--font-fragment-mono), monospace", fontSize: '13px'}}>
           <a href="mailto:kendyjerome20@gmail.com">
             kendyjerome20@gmail.com
           </a>

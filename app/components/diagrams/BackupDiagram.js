@@ -1,6 +1,11 @@
+import { Chain } from "./vertical.js";
+
+const LABEL =
+  "Chaîne de sauvegarde : cron déclenche la compression tar.gz, transférée en SCP vers un hôte distant, avec rotation sur deux jours puis purge des archives expirées.";
+
 export default function BackupDiagram() {
   return (
-    <svg viewBox="0 0 620 230" role="img" aria-label="Chaîne de sauvegarde : cron déclenche la compression tar.gz, transférée en SCP vers un hôte distant, avec rotation sur deux jours puis purge des archives expirées." style={{width: '100%', height: 'auto', display: 'block'}}>
+    <svg viewBox="0 0 620 230" role="img" aria-label={LABEL} style={{width: '100%', height: 'auto', display: 'block', maxWidth: '860px', margin: '0 auto'}}>
       <defs>
         <marker id="bkB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0 0L10 5L0 10z" fill="#dde3e5" />
@@ -37,3 +42,20 @@ export default function BackupDiagram() {
     </svg>
   );
 }
+
+BackupDiagram.Vertical = function BackupDiagramVertical() {
+  return (
+    <Chain
+      id="v-backup"
+      label={LABEL}
+      steps={[
+        { title: "cron", teal: true, dashed: true, next: "déclenche" },
+        { title: "compression tar.gz", next: "flux" },
+        { title: "transfert SCP / SSH", next: "sur SSH" },
+        { title: "hôte distant", next: "puis" },
+        { title: "rotation sur 2 jours", next: "puis" },
+        { title: "purge des expirées" },
+      ]}
+    />
+  );
+};

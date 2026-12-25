@@ -22,3 +22,7 @@ test("MiruStream et MiruList : lien et texte à la nouvelle adresse", () => {
   assert.equal(byId("mirulist").link, "https://mirulist-ten.vercel.app");
   assert.equal(byId("mirulist").linkLabel, "mirulist-ten.vercel.app");
 });
+
+test("MiruList : la pile annoncée est la vraie", () => {
+  assert.deepEqual(byId("mirulist").tags, ["Next.js", "TypeScript", "Supabase", "Vercel"]);
+});

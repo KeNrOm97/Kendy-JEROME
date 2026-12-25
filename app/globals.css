@@ -139,18 +139,73 @@ figure {
   transition: transform 0.25s ease;
 }
 
-/* Diagrammes : sur petit écran, on scrolle plutôt que d'écraser le texte */
-.diagram {
-  max-width: 100%;
+/* Fiches projet : schéma horizontal sur grand écran, vertical en dessous, sans défilement de côté. */
+.modal-panel {
+  max-width: 820px;
 }
-@media (max-width: 760px) {
-  .diagram {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
+.diagram-tall {
+  display: none;
+  max-width: 440px;
+  margin: 0 auto;
+}
+@media (min-width: 1200px) {
+  .modal-panel.has-diagram {
+    max-width: 1240px;
   }
-  .diagram svg {
-    min-width: 560px;
+}
+@media (max-width: 1199px) {
+  .diagram-wide {
+    display: none;
+  }
+  .diagram-tall {
+    display: block;
+  }
+}
+@media (max-width: 480px) {
+  .modal-overlay {
+    padding: 8px !important;
+  }
+  .modal-panel {
+    padding: 14px !important;
+  }
+  .modal-figure {
+    padding: 8px !important;
+  }
+}
+
+/* Champs du formulaire : 16 px au doigt, sinon iPhone zoome à la saisie. */
+.field {
+  font-size: 13.5px;
+}
+textarea.field {
+  font-size: 14.5px;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .field {
+    font-size: 16px;
+  }
+}
+.field[aria-invalid="true"] {
+  border-color: #ff8b7a !important;
+}
+
+/* Zones à toucher agrandies sans changer la mise en page. */
+header nav a {
+  padding: 15px 4px;
+  margin: -15px -4px;
+}
+footer a {
+  padding: 14px 0;
+  margin: -14px 0;
+}
+
+@media (max-width: 359px) {
+  .parcours-row {
+    grid-template-columns: 74px minmax(0, 1fr) !important;
+    row-gap: 4px !important;
+  }
+  .parcours-row > span:nth-child(3) {
+    grid-column: 2;
   }
 }
 
