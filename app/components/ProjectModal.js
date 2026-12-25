@@ -71,14 +71,14 @@ export default function ProjectModal({ project, onClose }) {
       style={{position: 'fixed', inset: '0', zIndex: '100', background: 'rgba(6,8,10,0.72)', backdropFilter: 'blur(3px)', WebkitBackdropFilter: 'blur(3px)', display: 'flex', alignItems: 'flex-start', justifyContent: 'center', padding: 'clamp(16px, 5vw, 48px)', overflowY: 'auto'}}
     >
       <div
-        className="modal-panel rise"
+        className={`modal-panel rise${!image && Diagram ? " has-diagram" : ""}`}
         onClick={(e) => e.stopPropagation()}
         ref={panelRef}
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        style={{background: '#0d0f12', border: '1px solid #1c2024', borderRadius: '8px', maxWidth: '820px', width: '100%', margin: 'clamp(24px, 6vh, 64px) 0', padding: 'clamp(20px, 4vw, 36px)'}}
+        style={{background: '#0d0f12', border: '1px solid #1c2024', borderRadius: '8px', width: '100%', margin: 'clamp(24px, 6vh, 64px) 0', padding: 'clamp(20px, 4vw, 36px)'}}
       >
         <div style={{display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '20px', paddingBottom: '14px'}}>
           <div>
@@ -100,7 +100,7 @@ export default function ProjectModal({ project, onClose }) {
         </div>
 
         {paragraphs.map((p, i) => (
-          <p key={i} style={{margin: i === 0 ? '0 0 12px 0' : '0 0 12px 0', fontSize: '15.5px', lineHeight: '1.65', color: '#b4bcc2'}}>
+          <p key={i} style={{maxWidth: '760px', margin: i === 0 ? '0 0 12px 0' : '0 0 12px 0', fontSize: '15.5px', lineHeight: '1.65', color: '#b4bcc2'}}>
             {p}
           </p>
         ))}
@@ -118,9 +118,12 @@ export default function ProjectModal({ project, onClose }) {
             <img src={image} alt={imageAlt || ""} style={{width: '100%', height: 'auto', display: 'block'}} />
           </div>
         ) : Diagram ? (
-          <figure style={{border: '1px solid #1c2024', background: '#101317', borderRadius: '6px', padding: 'clamp(14px, 4vw, 24px)'}}>
-            <div className="diagram">
+          <figure className="modal-figure" style={{border: '1px solid #1c2024', background: '#101317', borderRadius: '6px', padding: 'clamp(14px, 4vw, 24px)'}}>
+            <div className="diagram-wide">
               <Diagram />
+            </div>
+            <div className="diagram-tall">
+              <Diagram.Vertical />
             </div>
             {figcaption && (
               <figcaption style={{fontFamily: "var(--font-fragment-mono), monospace", fontSize: '12px', color: '#7c8790', lineHeight: '1.6', paddingTop: '14px', borderTop: '1px solid #1c2024', marginTop: '12px'}}>

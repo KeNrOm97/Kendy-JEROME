@@ -1,6 +1,11 @@
+import { Chain } from "./vertical.js";
+
+const LABEL =
+  "Passerelle WebRTC : le navigateur charge la page servie par lighttpd avec un certificat Let's Encrypt, puis traverse le pare-feu PF en WSS pour la signalisation et en SRTP pour le média chiffré jusqu'à Asterisk, qui met en relation avec les postes SIP internes.";
+
 export default function WebrtcDiagram() {
   return (
-    <svg viewBox="0 0 620 230" role="img" aria-label="Passerelle WebRTC : le navigateur charge la page servie par lighttpd avec un certificat Let's Encrypt, puis traverse le pare-feu PF en WSS pour la signalisation et en SRTP pour le média chiffré jusqu'à Asterisk, qui met en relation avec les postes SIP internes." style={{width: '100%', height: 'auto', display: 'block'}}>
+    <svg viewBox="0 0 620 230" role="img" aria-label={LABEL} style={{width: '100%', height: 'auto', display: 'block', maxWidth: '860px', margin: '0 auto'}}>
       <defs>
         <marker id="wrW" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0 0L10 5L0 10z" fill="#dde3e5" />
@@ -49,3 +54,20 @@ export default function WebrtcDiagram() {
     </svg>
   );
 }
+
+WebrtcDiagram.Vertical = function WebrtcDiagramVertical() {
+  return (
+    <Chain
+      id="v-webrtc"
+      label={LABEL}
+      steps={[
+        { title: "Let's Encrypt", lines: ["renouvelé seul"], teal: true, dashed: true, next: "certificat" },
+        { title: "lighttpd", next: "page + certificat" },
+        { title: "Navigateur", next: "HTTPS" },
+        { title: "Pare-feu PF", teal: true, next: "WSS, SRTP chiffré" },
+        { title: "Asterisk", next: "mise en relation" },
+        { title: "Postes SIP internes" },
+      ]}
+    />
+  );
+};
