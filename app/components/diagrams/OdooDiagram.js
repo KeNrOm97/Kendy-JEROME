@@ -75,12 +75,12 @@ OdooDiagram.Vertical = function OdooDiagramVertical() {
         <Label x={0} y={0} anchor="middle" tone="teal">complément demandé</Label>
       </g>
 
-      <Arrow id={id} d="M100 204 V232 H72 V290" />
-      <Arrow id={id} d="M160 204 V232 H228 V290" />
-      <Label x={72} y={255} anchor="middle">décision</Label>
-      <Label x={72} y={272} anchor="middle">favorable</Label>
-      <Label x={228} y={255} anchor="middle">décision</Label>
-      <Label x={228} y={272} anchor="middle">défavorable</Label>
+      <Arrow id={id} d="M100 204 V232 H40 V290" />
+      <Arrow id={id} d="M160 204 V232 H260 V290" />
+      <Label x={50} y={255}>décision</Label>
+      <Label x={50} y={272}>favorable</Label>
+      <Label x={250} y={255} anchor="end">décision</Label>
+      <Label x={250} y={272} anchor="end">défavorable</Label>
       <Box x={12} y={292} w={120} title="Validé" />
       <Box x={168} y={292} w={120} title="Refusé" />
       {[72, 228].map((x) => (
