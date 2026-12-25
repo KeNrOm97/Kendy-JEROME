@@ -128,7 +128,7 @@ export const projects = [
     category: "web",
     kicker: "Catalogue",
     title: "MiruList",
-    tagline: "Next.js · TypeScript · Supabase · Vercel",
+    tagline: "Next.js, TypeScript, Supabase, Vercel",
     summary: "Suivi de catalogue et de progression avec interface web.",
     tags: ["Next.js", "TypeScript", "Supabase", "Vercel"],
     link: "https://mirulist-ten.vercel.app",
